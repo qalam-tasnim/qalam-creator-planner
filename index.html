@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7b6262">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Qalam Planner">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Qalam Creator Planner</title>
+<style>
+:root{--ink:#342d2d;--muted:#827777;--rose:#9a7475;--rose2:#f3e9e8;--cream:#fbf8f5;--line:#eee5e1;--white:#fff;--green:#547b65;--shadow:0 8px 28px #4b33330d}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+header{padding:22px 18px 16px;background:linear-gradient(135deg,#80696a,#a98c89);color:white;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:20px;font-weight:750;letter-spacing:.2px}.sub{font-size:12px;opacity:.85;margin-top:4px}.date{font-size:12px;opacity:.9}
+main{max-width:760px;margin:auto;padding:16px}.page{display:none}.page.active{display:block}.heading{font-size:20px;font-weight:750;margin:7px 0 4px}.hint{color:var(--muted);font-size:13px;margin:0 0 15px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat,.card{background:white;border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:var(--shadow)}.stat small{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;margin-top:5px}.stat span{font-size:11px;color:var(--muted)}
+.section-title{font-weight:700;margin:20px 0 10px}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.quick button{background:white;border:1px solid var(--line);border-radius:14px;padding:13px;text-align:left;color:var(--ink);font-size:13px}.quick b{display:block;font-size:18px;margin-bottom:4px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.btn{border:0;border-radius:12px;background:var(--rose);color:white;padding:11px 14px;font-weight:650;font-size:13px}.btn.secondary{background:var(--rose2);color:#694f50}.btn.ghost{background:white;border:1px solid var(--line);color:var(--ink)}.btn.danger{background:#f8e9e7;color:#9b4540}
+input,select,textarea{width:100%;padding:12px;border:1px solid #e7ddda;border-radius:11px;background:white;color:var(--ink);font:inherit;font-size:14px;margin-top:5px}textarea{min-height:76px;resize:vertical}label{font-size:12px;color:#6f6262;font-weight:650;display:block;margin:10px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.formgrid .full{grid-column:1/-1}
+.item{background:white;border:1px solid var(--line);border-radius:15px;padding:13px;margin:9px 0;box-shadow:var(--shadow)}.itemtop{display:flex;justify-content:space-between;gap:10px}.item h3{font-size:15px;margin:0 0 5px}.meta{font-size:12px;color:var(--muted);line-height:1.6}.pill{display:inline-block;background:var(--rose2);color:#76595a;padding:4px 8px;border-radius:30px;font-size:11px;margin:3px 4px 0 0}.actions{display:flex;gap:6px;margin-top:10px}.actions button{font-size:11px;padding:7px 10px}.empty{text-align:center;padding:25px;color:var(--muted);font-size:13px;background:#fff;border-radius:15px;border:1px dashed #e5d9d5}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #3322220b}
+nav button{border:0;background:none;color:#928687;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:52px;padding:4px}nav button strong{font-size:19px;font-weight:500}nav button.active{color:var(--rose);font-weight:750}
+.modal{position:fixed;inset:0;background:#241c1c66;z-index:10;display:none;align-items:flex-end;justify-content:center}.modal.show{display:flex}.sheet{background:var(--cream);width:100%;max-width:700px;max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom))}.sheethead{display:flex;justify-content:space-between;align-items:center;font-weight:750;font-size:18px}.close{border:0;background:#eee4e1;border-radius:50%;width:32px;height:32px;font-size:18px}
+.notice{background:#f3ece6;border-radius:13px;padding:12px;font-size:12px;color:#725f58;line-height:1.6;margin-top:14px}.money{font-weight:750;color:var(--green)}.search{margin:12px 0}.hide{display:none!important}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}.quick{grid-template-columns:repeat(4,1fr)}.modal{align-items:center}.sheet{border-radius:22px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">Qalam Creator Planner</div><div class="sub">วางแผนคอนเทนต์ • ดูแลสินค้า • ติดตามรายได้</div></div><div class="date" id="today"></div></div></header>
+<main>
+<section class="page active" id="home">
+<div class="heading">ภาพรวมของเรา 🌷</div><p class="hint">ค่อย ๆ วางแผน ทำสม่ำเสมอ ในแบบของเรา</p>
+<div class="stats">
+<div class="stat"><small>คอนเทนต์ทั้งหมด</small><strong id="sPosts">0</strong><span>รายการที่บันทึกไว้</span></div>
+<div class="stat"><small>รอเผยแพร่</small><strong id="sPending">0</strong><span>ไอเดีย / กำลังทำ</span></div>
+<div class="stat"><small>สินค้า Affiliate</small><strong id="sProducts">0</strong><span>รายการสินค้า</span></div>
+<div class="stat"><small>รายได้ที่บันทึก</small><strong id="sIncome">฿0</strong><span>รวมทุกรายการ</span></div>
+</div>
+<div class="section-title">เพิ่มข้อมูลอย่างรวดเร็ว</div><div class="quick">
+<button onclick="openForm('post')"><b>＋</b>เพิ่มคอนเทนต์</button><button onclick="openForm('product')"><b>＋</b>เพิ่มสินค้า</button><button onclick="openForm('income')"><b>＋</b>บันทึกรายได้</button><button onclick="go('calendar')"><b>▦</b>ดูแผนโพสต์</button>
+</div>
+<div class="section-title">สิ่งที่กำลังจะทำ</div><div id="upcoming"></div>
+<div class="notice">🔒 ข้อมูลบันทึกในเบราว์เซอร์ของอุปกรณ์นี้เท่านั้น ไม่ส่งขึ้นคลาวด์ และไม่ต้องสมัครสมาชิก ควรส่งออกไฟล์สำรองเป็นระยะ</div>
+</section>
+<section class="page" id="calendar"><div class="heading">ปฏิทินคอนเทนต์</div><p class="hint">ดูแผนตามวันที่ และเพิ่มงานที่ต้องการทำ</p><label>เลือกวันที่<input type="date" id="filterDate" onchange="render()"></label><div class="toolbar"><button class="btn" onclick="openForm('post')">＋ เพิ่มคอนเทนต์</button><button class="btn ghost" onclick="clearDate()">แสดงทั้งหมด</button></div><div id="calendarList"></div></section>
+<section class="page" id="posts"><div class="heading">คอนเทนต์ของฉัน</div><p class="hint">จัดเก็บไอเดีย สคริปต์ สถานะ และช่องทางโพสต์</p><input class="search" id="postSearch" placeholder="ค้นหาชื่อคลิป / สินค้า..." oninput="render()"><div class="toolbar"><button class="btn" onclick="openForm('post')">＋ เพิ่มคอนเทนต์</button><select id="postFilter" onchange="render()" style="width:auto;margin:0"><option value="">ทุกสถานะ</option><option>ไอเดีย</option><option>กำลังทำ</option><option>พร้อมโพสต์</option><option>โพสต์แล้ว</option></select></div><div id="postList"></div></section>
+<section class="page" id="products"><div class="heading">สินค้า Affiliate</div><p class="hint">เก็บจุดเด่นสินค้า ไอเดียรีวิว และค่าคอมมิชชัน</p><div class="toolbar"><button class="btn" onclick="openForm('product')">＋ เพิ่มสินค้า</button></div><div id="productList"></div></section>
+<section class="page" id="income"><div class="heading">รายได้และค่าคอมมิชชัน</div><p class="hint">บันทึกรายได้เพื่อดูภาพรวมของแต่ละเดือน</p><div class="stat" style="margin-bottom:12px"><small>รายได้รวมทั้งหมด</small><strong class="money" id="incomeTotal">฿0</strong></div><div class="toolbar"><button class="btn" onclick="openForm('income')">＋ บันทึกรายได้</button></div><div id="incomeList"></div></section>
+<section class="page" id="settings"><div class="heading">ตั้งค่าและสำรองข้อมูล</div><p class="hint">ข้อมูลอยู่ในอุปกรณ์นี้ ควรสำรองไว้เพื่อป้องกันข้อมูลสูญหาย</p>
+<div class="card"><b>สำรองข้อมูล</b><p class="meta">ดาวน์โหลดข้อมูลทั้งหมดเป็นไฟล์ JSON เก็บไว้ใน Files หรือ iCloud Drive ได้</p><div class="toolbar"><button class="btn" onclick="backup()">ดาวน์โหลดไฟล์สำรอง</button><label class="btn ghost" style="display:inline-block;margin:0">นำเข้าไฟล์สำรอง<input type="file" accept="application/json,.json" id="restoreFile" onchange="restore(event)" style="display:none"></label></div></div>
+<div class="card" style="margin-top:12px"><b>เป้าหมายการทำคอนเทนต์</b><label>จำนวนคลิปที่ตั้งใจทำต่อวัน<input id="dailyGoal" type="number" min="1" max="30" value="3" onchange="saveGoal()"></label></div>
+<div class="card" style="margin-top:12px"><b>ข้อมูลและความเป็นส่วนตัว</b><p class="meta">แอปนี้ทำงานแบบออฟไลน์และใช้ localStorage ของเบราว์เซอร์ ไม่ได้ส่งข้อมูลไปยังผู้ให้บริการภายนอก หากล้างประวัติ/ข้อมูลเว็บไซต์ เปลี่ยนเบราว์เซอร์ หรือเปลี่ยนอุปกรณ์ ข้อมูลอาจหายได้</p><button class="btn danger" onclick="wipe()">ลบข้อมูลทั้งหมดในแอปนี้</button></div>
+</section>
+</main>
+<nav>
+<button class="active" data-page="home" onclick="go('home')"><strong>⌂</strong>ภาพรวม</button>
+<button data-page="calendar" onclick="go('calendar')"><strong>▦</strong>ปฏิทิน</button>
+<button data-page="posts" onclick="go('posts')"><strong>▤</strong>คอนเทนต์</button>
+<button data-page="products" onclick="go('products')"><strong>◇</strong>สินค้า</button>
+<button data-page="income" onclick="go('income')"><strong>฿</strong>รายได้</button>
+<button data-page="settings" onclick="go('settings')"><strong>⚙</strong>ตั้งค่า</button>
+</nav>
+<div class="modal" id="modal" onclick="if(event.target===this)closeForm()"><div class="sheet"><div class="sheethead"><span id="formTitle">เพิ่มข้อมูล</span><button class="close" onclick="closeForm()">×</button></div><form id="entryForm" onsubmit="saveEntry(event)"><div id="formFields"></div><div class="toolbar"><button class="btn" type="submit">บันทึกข้อมูล</button><button class="btn ghost" type="button" onclick="closeForm()">ยกเลิก</button></div></form></div></div>
+<script>
+const KEY='qalam_creator_planner_v1';
+let db=load(), currentType='';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{posts:[],products:[],income:[],goal:3}}catch(e){return {posts:[],products:[],income:[],goal:3}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function money(n){return '฿'+Number(n||0).toLocaleString('th-TH',{maximumFractionDigits:2})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));render();window.scrollTo(0,0)}
+function openForm(type,itemId=''){currentType=type;let item=(db[type==='post'?'posts':type==='product'?'products':'income']).find(x=>x.id===itemId)||{};document.getElementById('formTitle').textContent=(itemId?'แก้ไข':'เพิ่ม')+({post:'คอนเทนต์',product:'สินค้า Affiliate',income:'รายได้'}[type]);let f='';
+const field=(name,label,val='',kind='text',extra='')=>`<label>${label}<input name="${name}" type="${kind}" value="${esc(val)}" ${extra}></label>`;
+if(type==='post')f=`${field('title','ชื่อคอนเทนต์ *',item.title,'text','required')}<div class="formgrid"><label>วันที่โพสต์<input name="date" type="date" value="${esc(item.date||new Date().toISOString().slice(0,10))}"></label><label>ช่องทาง<select name="channel"><option ${item.channel==='TikTok'?'selected':''}>TikTok</option><option ${item.channel==='Facebook'?'selected':''}>Facebook</option><option ${item.channel==='ทั้งสองช่องทาง'?'selected':''}>ทั้งสองช่องทาง</option></select></label><label>หมวดหมู่<select name="category">${['Beauty','Hijab & Modest Fashion','ของใช้ในบ้าน','กำลังใจ / ไลฟ์สไตล์','อื่น ๆ'].map(v=>`<option ${item.category===v?'selected':''}>${v}</option>`).join('')}</select></label><label>สถานะ<select name="status">${['ไอเดีย','กำลังทำ','พร้อมโพสต์','โพสต์แล้ว'].map(v=>`<option ${item.status===v?'selected':''}>${v}</option>`).join('')}</select></label></div><label>สินค้า / หัวข้อ<input name="product" value="${esc(item.product)}"></label><label>Hook / ประโยคเปิด<textarea name="hook">${esc(item.hook)}</textarea></label><label>สคริปต์ / รายละเอียด<textarea name="script">${esc(item.script)}</textarea></label><label>ลิงก์โพสต์ (ถ้ามี)<input name="url" value="${esc(item.url)}"></label>`;
+if(type==='product')f=`${field('name','ชื่อสินค้า *',item.name,'text','required')}<div class="formgrid"><label>หมวดหมู่<input name="category" value="${esc(item.category)}"></label><label>ค่าคอมฯ ต่อชิ้น (บาท)<input name="commission" type="number" min="0" step="0.01" value="${esc(item.commission)}"></label></div><label>จุดเด่น / ประโยชน์<textarea name="benefits">${esc(item.benefits)}</textarea></label><label>ไอเดียคอนเทนต์<textarea name="ideas">${esc(item.ideas)}</textarea></label><label>ลิงก์สินค้า<input name="url" value="${esc(item.url)}"></label>`;
+if(type==='income')f=`${field('source','ที่มาของรายได้ *',item.source,'text','required')}<div class="formgrid"><label>วันที่<input name="date" type="date" value="${esc(item.date||new Date().toISOString().slice(0,10))}"></label><label>จำนวนเงิน (บาท) *<input name="amount" type="number" min="0" step="0.01" value="${esc(item.amount)}" required></label></div><label>ช่องทาง<select name="channel"><option ${item.channel==='TikTok'?'selected':''}>TikTok</option><option ${item.channel==='Facebook'?'selected':''}>Facebook</option><option ${item.channel==='อื่น ๆ'?'selected':''}>อื่น ๆ</option></select></label><label>หมายเหตุ<textarea name="note">${esc(item.note)}</textarea></label>`;
+document.getElementById('formFields').innerHTML=f;document.getElementById('entryForm').dataset.edit=itemId;document.getElementById('modal').classList.add('show')}
+function closeForm(){document.getElementById('modal').classList.remove('show')}
+function saveEntry(e){e.preventDefault();let data=Object.fromEntries(new FormData(e.target).entries()),arr=db[currentType==='post'?'posts':currentType==='product'?'products':'income'],edit=e.target.dataset.edit;if(currentType==='income')data.amount=Number(data.amount);if(currentType==='product')data.commission=Number(data.commission||0);if(edit){let i=arr.findIndex(x=>x.id===edit);arr[i]={...arr[i],...data}}else arr.unshift({id:id(),created:new Date().toISOString(),...data});closeForm();persist()}
+function del(type,idv){if(!confirm('ต้องการลบรายการนี้หรือไม่?'))return;let a=db[type];db[type]=a.filter(x=>x.id!==idv);persist()}
+function edit(type,idv){openForm(type,idv)}
+function cardActions(type,x){return `<div class="actions"><button class="btn secondary" onclick="edit('${type}','${x.id}')">แก้ไข</button><button class="btn danger" onclick="del('${type==='post'?'posts':type==='product'?'products':'income'}','${x.id}')">ลบ</button></div>`}
+function postCard(x){return `<div class="item"><div class="itemtop"><div><h3>${esc(x.title)}</h3><div class="meta">${esc(x.date||'ไม่ระบุวันที่')} · ${esc(x.channel||'')} · ${esc(x.category||'')}</div></div><span class="pill">${esc(x.status||'ไอเดีย')}</span></div>${x.product?`<div class="meta">สินค้า/หัวข้อ: ${esc(x.product)}</div>`:''}${x.hook?`<p class="meta">Hook: ${esc(x.hook)}</p>`:''}${x.script?`<details><summary class="meta">ดูสคริปต์ / รายละเอียด</summary><p class="meta">${esc(x.script)}</p></details>`:''}${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener" class="meta">เปิดลิงก์โพสต์</a>`:''}${cardActions('post',x)}</div>`}
+function productCard(x){return `<div class="item"><h3>${esc(x.name)}</h3><div class="meta">${esc(x.category||'ไม่ระบุหมวดหมู่')} · ค่าคอมฯ ${money(x.commission)}</div>${x.benefits?`<p class="meta">${esc(x.benefits)}</p>`:''}${x.ideas?`<details><summary class="meta">ไอเดียคอนเทนต์</summary><p class="meta">${esc(x.ideas)}</p></details>`:''}${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener" class="meta">เปิดลิงก์สินค้า</a>`:''}${cardActions('product',x)}</div>`}
+function incomeCard(x){return `<div class="item"><div class="itemtop"><div><h3>${esc(x.source)}</h3><div class="meta">${esc(x.date||'')} · ${esc(x.channel||'')}</div></div><strong class="money">${money(x.amount)}</strong></div>${x.note?`<p class="meta">${esc(x.note)}</p>`:''}${cardActions('income',x)}</div>`}
+function empty(t){return `<div class="empty">${t}<br>แตะปุ่ม “เพิ่ม” เพื่อเริ่มบันทึกได้เลย</div>`}
+function render(){let sum=db.income.reduce((s,x)=>s+Number(x.amount||0),0);document.getElementById('sPosts').textContent=db.posts.length;document.getElementById('sPending').textContent=db.posts.filter(x=>x.status!=='โพสต์แล้ว').length;document.getElementById('sProducts').textContent=db.products.length;document.getElementById('sIncome').textContent=money(sum);document.getElementById('incomeTotal').textContent=money(sum);document.getElementById('dailyGoal').value=db.goal||3;
+let upcoming=[...db.posts].filter(x=>x.status!=='โพสต์แล้ว').sort((a,b)=>(a.date||'').localeCompare(b.date||'')).slice(0,3);document.getElementById('upcoming').innerHTML=upcoming.length?upcoming.map(postCard).join(''):empty('ยังไม่มีคอนเทนต์ที่วางแผนไว้');
+let d=document.getElementById('filterDate').value,cal=db.posts.filter(x=>!d||x.date===d).sort((a,b)=>(a.date||'').localeCompare(b.date||''));document.getElementById('calendarList').innerHTML=cal.length?cal.map(postCard).join(''):empty('ไม่มีคอนเทนต์ในวันที่เลือก');
+let q=(document.getElementById('postSearch').value||'').toLowerCase(),st=document.getElementById('postFilter').value;let posts=db.posts.filter(x=>(!st||x.status===st)&&JSON.stringify(x).toLowerCase().includes(q));document.getElementById('postList').innerHTML=posts.length?posts.map(postCard).join(''):empty('ยังไม่มีคอนเทนต์');
+document.getElementById('productList').innerHTML=db.products.length?db.products.map(productCard).join(''):empty('ยังไม่มีสินค้า');document.getElementById('incomeList').innerHTML=db.income.length?db.income.map(incomeCard).join(''):empty('ยังไม่มีรายได้')}
+function clearDate(){document.getElementById('filterDate').value='';render()}
+function saveGoal(){db.goal=Math.max(1,Number(document.getElementById('dailyGoal').value)||3);persist()}
+function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Qalam-Creator-Backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
+function restore(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!v.posts||!v.products||!v.income)throw Error();if(confirm('การนำเข้าจะแทนที่ข้อมูลปัจจุบัน ต้องการดำเนินการหรือไม่?')){db=v;persist();alert('นำเข้าข้อมูลสำเร็จ')}}catch(err){alert('ไฟล์ไม่ถูกต้องหรือไม่ใช่ไฟล์สำรองของแอปนี้')}e.target.value=''};r.readAsText(file)}
+function wipe(){if(confirm('ยืนยันลบข้อมูลทั้งหมด? แนะนำให้สำรองข้อมูลก่อน การลบนี้ไม่สามารถย้อนกลับได้')){db={posts:[],products:[],income:[],goal:3};persist();alert('ลบข้อมูลในแอปแล้ว')}}
+document.getElementById('today').textContent=new Intl.DateTimeFormat('th-TH',{day:'numeric',month:'short',year:'numeric'}).format(new Date());render();
+</script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }</script>
+</body></html>

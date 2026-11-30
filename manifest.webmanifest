@@ -1,0 +1,14 @@
+{
+  "name": "Qalam Creator Planner",
+  "short_name": "Qalam Planner",
+  "description": "Personal creator planner for TikTok and Facebook",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf8f5",
+  "theme_color": "#7b6262",
+  "icons": [
+    {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
