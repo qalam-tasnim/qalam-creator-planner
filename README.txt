@@ -1,17 +1,21 @@
-QALAM CREATOR PLANNER — PWA PACKAGE
+Qalam Creator Studio – Olive v3
 
-Files: index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png.
-Upload ALL files to a static HTTPS host before adding to iPhone Home Screen.
+ไฟล์ในชุดนี้:
+- index.html: ตัวแอป
+- manifest.webmanifest: การตั้งค่า PWA
+- sw.js: แคชสำหรับเปิดแอปแบบติดตั้ง
+- icon-192.png และ icon-512.png: ไอคอนแอป
 
-iPhone:
-1. Open the app URL in Safari.
-2. Tap Share.
-3. Choose Add to Home Screen.
-4. Open the new Qalam Planner icon.
+วิธีอัปเดต GitHub Pages:
+1. แตกไฟล์ ZIP นี้
+2. เปิด repository เดิม qalam-tasnim/qalam-creator-planner
+3. อัปโหลดไฟล์ทั้ง 5 รายการด้านบนไปไว้ที่ root ของ repository
+4. เลือก Replace files / Commit changes
+5. รอ GitHub Pages อัปเดต แล้วเปิด URL เดิมใหม่
+6. บน iPhone หากยังเห็นหน้าตาเดิม ให้ปิด Safari แล้วเปิดใหม่ หรือเปิด URL ใน Safari แล้วรีเฟรช
 
-Data privacy:
-Content, product and income entries are stored in this browser's localStorage only.
-They are not uploaded or synced. Export a backup regularly from Settings.
-Do not clear Safari Website Data without exporting a backup first.
+ข้อมูลในแอปเก็บในเบราว์เซอร์ของอุปกรณ์ ไม่ส่งขึ้นคลาวด์
+แอปเวอร์ชันนี้จะพยายามนำเข้าข้อมูลเก่าจาก Qalam Creator Planner รุ่นก่อนโดยอัตโนมัติ เมื่อเปิดครั้งแรกในเบราว์เซอร์เดียวกัน
+ก่อนอัปเดต แนะนำดาวน์โหลดไฟล์สำรองจากแอปเดิมไว้ก่อน
 
-The hosted app files may be publicly accessible; user-entered data stays on this device.
+หมายเหตุ: ไม่มีการโพสต์ TikTok/Facebook อัตโนมัติ และไม่มี Push Notification เมื่อปิดแอป
